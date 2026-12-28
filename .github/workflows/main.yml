@@ -14,9 +14,11 @@ jobs:
           gradle-version: '8.9'
       - run: |
           for z in *.zip; do unzip -n -j "$z"; done
-          mkdir -p src/main/java/app/pococam
+          mkdir -p src/main/java/app/pococam src/main/res/drawable
           cp AndroidManifest.xml src/main/
           cp MainActivity.java src/main/java/app/pococam/
+          cp ic_app.xml src/main/res/drawable/
+          sed -i 's|android:label="Poco Cam"|android:label="Poco Cam" android:icon="@drawable/ic_app"|' src/main/AndroidManifest.xml
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
