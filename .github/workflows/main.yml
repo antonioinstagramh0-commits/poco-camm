@@ -13,7 +13,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: |
-          unzip -o -j arquivos.zip
+          for z in *.zip; do unzip -o -j "$z"; done
           mkdir -p src/main/java/app/pococam
           cp AndroidManifest.xml src/main/
           cp MainActivity.java src/main/java/app/pococam/
